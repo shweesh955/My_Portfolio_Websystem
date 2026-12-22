@@ -1,0 +1,402 @@
+/* ========== BASE ========== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000000;
+    overflow-x: hidden;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 40px;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 15px clamp(16px, 4vw, 30px);
+    border-bottom: 1px solid #d2cdcd;
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px clamp(16px, 4vw, 35px);
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000000;
+}
+
+.nav-links a:hover {
+    color: #8b8989;
+}
+
+
+/* ========== ABOUT (picture above text on phones) ========== */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 92%;
+    max-width: 1100px;
+    margin: 40px auto 60px;
+}
+
+img.pfp {
+    width: 70%;
+    max-width: 420px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.text-box {
+    width: 100%;
+    min-width: 0;
+    color: #000000;
+    text-align: left;
+}
+
+.text-box h2 {
+    font-size: clamp(1.6rem, 6vw, 3rem);
+    text-align: left;
+    margin: 0 0 8px;
+}
+
+.text-box p {
+    font-size: clamp(14px, 3.5vw, 18px);
+    line-height: 1.5;
+    text-align: left;
+    margin: 0;
+}
+
+/* ========== SECTION HEADINGS ========== */
+.category {
+    font-size: 13px;
+    letter-spacing: clamp(2px, 1vw, 4px);
+    color: #000000;
+    text-transform: uppercase;
+    margin: 0 0 30px;
+}
+
+/* ========== CERTIFICATES ========== */
+.certs {
+    padding: 0 clamp(16px, 5vw, 80px) 40px;
+    text-align: center;
+}
+
+.cert-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px clamp(16px, 3vw, 30px);
+}
+
+.cert-card {
+    width: min(300px, 100%);
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-pic {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    cursor: zoom-in;
+}
+
+.cert-card h3 {
+    font-size: clamp(15px, 2vw, 16px);
+    color: #111111;
+    margin: 14px 0 10px;
+}
+
+.issuer {
+    font-size: 14px;
+    color: #666666;
+    margin: 0 0 10px;
+}
+
+.verify {
+    display: inline-block;
+    padding: 6px 14px;
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #333333;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+/* ========== STACK ========== */
+.stack {
+    padding: 40px clamp(16px, 5vw, 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.stack-group {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.stack-more {
+    width: 100%;
+}
+
+.stack-more[hidden] {
+    display: none;
+}
+
+.stack-label {
+    font-size: 12px;
+    letter-spacing: clamp(2px, 0.8vw, 3px);
+    text-transform: uppercase;
+    color: #000000;
+    margin: 0 0 12px;
+}
+
+.stack-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 14px;
+    font-family: monospace;
+    font-size: 13px;
+    color: #333333;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+}
+
+.view-all {
+    margin-top: 10px;
+    padding: 8px 14px;
+    font-family: monospace;
+    font-size: 13px;
+    color: #888888;
+    background: #ffffff;
+    border: 1px dashed #cccccc;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ========== CONTACT ========== */
+.contact {
+    padding: 40px clamp(16px, 5vw, 80px);
+    text-align: center;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    font-family: monospace;
+    font-size: 14px;
+    color: #333333;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.contact-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* ========== CERTIFICATE VIEWER (lightbox) ========== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.85);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1000;
+}
+
+.lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 40px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* ========== HOVER EFFECTS (mouse devices only) ========== */
+@media (hover: hover) and (pointer: fine) {
+    .cert-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .verify:hover,
+    .tag:hover {
+        background: #f5f5f5;
+    }
+
+    .view-all:hover {
+        color: #333333;
+        border-color: #999999;
+    }
+
+    .contact-link:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-link.facebook:hover {
+        color: #1877f2;
+    }
+
+    .contact-link.github:hover {
+        color: #000000;
+    }
+}
+
+/* ========== TABLETS (768px and up): picture and text side by side ========== */
+@media (min-width: 768px) {
+    .wrapper {
+        flex-direction: row;
+        align-items: center;
+        gap: 40px;
+        width: 85%;
+        margin: 60px auto 80px;
+    }
+
+    img.pfp {
+        width: 40%;
+        max-width: 480px;
+    }
+
+    .text-box {
+        flex: 1;
+        width: auto;
+    }
+
+    .text-box h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+    }
+}
+
+/* ========== DESKTOPS (1024px and up) ========== */
+@media (min-width: 1024px) {
+    .wrapper {
+        width: 80%;
+        margin: 60px auto 100px;
+    }
+
+    img.pfp {
+        max-width: 520px;
+    }
+}
+
+/* ========== SMALL PHONES (480px and below) ========== */
+@media (max-width: 480px) {
+    .navbar .logo {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        gap: 8px 16px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .cert-card {
+        padding: 16px;
+    }
+
+    .verify {
+        font-size: 11px;
+    }
+
+    .tag {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .contact-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .contact-link {
+        width: 100%;
+        max-width: 260px;
+        justify-content: center;
+    }
+}

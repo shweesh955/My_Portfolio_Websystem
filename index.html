@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>practice website</title>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CK</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#stack">Stack</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- about -->
+    <div class="wrapper" id="home">
+        <img class="pfp" src="img/POST.png" alt="Profile Picture">
+
+        <div class="text-box">
+            <h2>Hello!</h2>
+            <p>My name is Colin Keith E. Tongco. I am a Bachelor of Science in Information Technology student at Cebu Technological University - Danao. I am passionate about technology and programming, and I am an aspiring software engineer who aims to develop applications that will contribute to the future of technology.</p>
+        </div>
+    </div>
+
+    <!-- certificates -->
+    <section class="certs" id="certificates">
+        <p class="category">Certificates</p>
+
+        <div class="cert-grid">
+            <article class="cert-card">
+                <a href="img/cert1.jpg" target="_blank">
+                    <img src="img/cert1.jpg" alt="Game Development Training Program certificate" class="cert-pic">
+                </a>
+                <h3>Game Development Training Program</h3>
+                <p class="issuer">Alliance of Coders</p>
+                <a href="img/cert1.jpg" target="_blank" class="verify">View</a>
+            </article>
+
+            <article class="cert-card">
+                <a href="img/cert2.jpg" target="_blank">
+                    <img src="img/cert2.jpg" alt="From Zero to DOM certificate" class="cert-pic">
+                </a>
+                <h3>From Zero to DOM: Vanilla Web Development Workshop</h3>
+                <p class="issuer">Alliance of Coders</p>
+                <a href="img/cert2.jpg" target="_blank" class="verify">View</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- stack -->
+    <section class="stack" id="stack">
+        <p class="category">Stack</p>
+
+        <div class="stack-group">
+            <p class="stack-label">Frontend</p>
+            <div class="stack-tags">
+                <span class="tag">Vanilla CSS</span>
+                <span class="tag">JavaScript</span>
+            </div>
+        </div>
+
+        <div class="stack-more" id="stackMore" hidden>
+            <div class="stack-group">
+                <p class="stack-label">Backend</p>
+                <div class="stack-tags">
+                    <span class="tag">Java</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+            </div>
+
+            <div class="stack-group">
+                <p class="stack-label">AI</p>
+                <div class="stack-tags">
+                    <span class="tag">Claude</span>
+                    <span class="tag">Gemini</span>
+                    <span class="tag">Grok</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="view-all" id="viewAllBtn">View all</button>
+    </section>
+
+    <!-- contact -->
+    <section class="contact" id="contact">
+        <p class="category">Contact</p>
+
+        <div class="contact-links">
+            <a href="https://web.facebook.com/colinkeith.tongco" target="_blank" class="contact-link facebook" aria-label="Facebook">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                <span>Facebook</span>
+            </a>
+
+            <a href="https://github.com/shweesh955" target="_blank" class="contact-link github" aria-label="GitHub">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                </svg>
+                <span>GitHub</span>
+            </a>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
