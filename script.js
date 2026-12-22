@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    /* ========== 1. VIEW ALL / SHOW LESS ========== */
+    /* ========== 1. VIEW ALL / SHOW LESS (stack) ========== */
     const viewAllBtn = document.getElementById("viewAllBtn");
     const stackMore = document.getElementById("stackMore");
 
@@ -17,29 +17,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* ========== 2. HIGHLIGHT THE NAV LINK FOR THE SECTION IN VIEW ========== */
     const navLinks = document.querySelectorAll(".nav-links a");
-    const sectionIds = ["home", "certificates", "stack", "contact"];
-    const sections = sectionIds
+    const sections = ["home", "certificates", "projects", "stack", "contact"]
         .map(id => document.getElementById(id))
         .filter(Boolean);
 
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                navLinks.forEach(link => {
-                    link.classList.toggle(
-                        "active",
-                        link.getAttribute("href") === `#${entry.target.id}`
-                    );
-                });
+    function setActiveLink() {
+        const marker = window.innerHeight * 0.4;
+        let currentId = null;
+
+        sections.forEach(section => {
+            if (section.getBoundingClientRect().top <= marker) {
+                currentId = section.id;
             }
         });
-    }, {
-        rootMargin: "-40% 0px -55% 0px"
-    });
 
-    sections.forEach(section => observer.observe(section));
+        navLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+        });
+    }
 
-    /* ========== 3. CERTIFICATE VIEWER ========== */
+    window.addEventListener("scroll", setActiveLink, { passive: true });
+    window.addEventListener("resize", setActiveLink);
+    setActiveLink();
+
+    /* ========== 3. CERTIFICATE VIEWER (also used by project pictures) ========== */
     const lightbox = document.createElement("div");
     lightbox.className = "lightbox";
     lightbox.innerHTML = `
@@ -81,5 +82,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("keydown", event => {
         if (event.key === "Escape") closeLightbox();
+    });
+
+    /* ========== 4. ZOOM PROJECT PICTURES (screenshot and icon) ========== */
+    document.querySelectorAll(".zoom-pic").forEach(img => {
+        img.addEventListener("click", () => {
+            openLightbox(img.src, img.alt);
+        });
     });
 });

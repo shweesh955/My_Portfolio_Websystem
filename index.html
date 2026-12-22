@@ -13,8 +13,10 @@
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#certificates">Certificates</a></li>
+             <li><a href="#projects">Projects</a></li>
             <li><a href="#stack">Stack</a></li>
             <li><a href="#contact">Contact</a></li>
+            
         </ul>
     </nav>
 
@@ -52,6 +54,43 @@
             </article>
         </div>
     </section>
+
+
+   <!-- projects -->
+<section class="projects" id="projects">
+    <p class="category">Projects</p>
+    <p class="projects-intro">Projects I have built and contributed to.</p>
+
+    <div class="project-grid">
+        <article class="project-card">
+            <img class="project-shot zoom-pic" src="img/project1.png" alt="EduTrack dashboard screenshot">
+
+            <div class="project-row">
+                <img class="project-icon zoom-pic" src="img/logo1.png" alt="EduTrack icon">
+
+                <div class="project-body">
+                    <div class="project-badges">
+                        <span class="badge badge-dark">Desktop App</span>
+                        <span class="badge">Java Swing</span>
+                    </div>
+
+                    <p class="project-title">EduTrack: Student Course &amp; Prerequisite Manager</p>
+                    <p class="project-desc">A desktop app for managing students, programs, subjects, and prerequisites. It checks eligibility, shows an academic tree, suggests a course order, and supports search.</p>
+
+                    <div class="project-tags">
+                        <span class="tag">Java</span>
+                    </div>
+
+                    <a href="https://github.com/shweesh955/cc214" target="_blank" class="project-link">GitHub</a>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    
+</section>
+
+</section>
 
     <!-- stack -->
     <section class="stack" id="stack">
@@ -109,5 +148,18 @@
     </section>
 
     <script src="script.js"></script>
+
+    <script>
+    const projectBtn = document.getElementById("projectViewBtn");
+    const projectMore = document.getElementById("projectMore");
+
+    projectBtn.addEventListener("click", () => {
+        const isHidden = projectMore.hidden;
+        projectMore.hidden = !isHidden;
+        projectBtn.textContent = isHidden ? "Show less" : "View all";
+        projectBtn.setAttribute("aria-expanded", String(isHidden));
+    });
+</script>
+
 </body>
 </html>

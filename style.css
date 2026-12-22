@@ -28,6 +28,9 @@ body {
     color: #000000;
     padding: 15px clamp(16px, 4vw, 30px);
     border-bottom: 1px solid #d2cdcd;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .navbar .logo {
@@ -84,10 +87,12 @@ img.pfp {
     font-size: clamp(1.6rem, 6vw, 3rem);
     text-align: left;
     margin: 0 0 8px;
+    font-family: 'JetBrains Mono', monospace;
 }
 
 .text-box p {
     font-size: clamp(14px, 3.5vw, 18px);
+    font-family: 'JetBrains Mono', monospace;
     line-height: 1.5;
     text-align: left;
     margin: 0;
@@ -293,6 +298,8 @@ img.pfp {
     cursor: pointer;
 }
 
+
+
 /* ========== HOVER EFFECTS (mouse devices only) ========== */
 @media (hover: hover) and (pointer: fine) {
     .cert-card:hover {
@@ -398,5 +405,272 @@ img.pfp {
         width: 100%;
         max-width: 260px;
         justify-content: center;
+    }
+}
+
+/* ========== PROJECTS (compact) ========== */
+.projects {
+    padding: 40px clamp(16px, 5vw, 80px);
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.projects .category {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #111111;
+    margin: 0 0 8px;
+}
+
+.projects-intro {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555555;
+    max-width: 600px;
+    margin: 0 0 28px;
+}
+
+.project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.project-card {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background: #fafafa;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.project-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.project-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #666666;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 999px;
+}
+
+.badge-dark {
+    color: #ffffff;
+    background: #111111;
+    border-color: #111111;
+}
+
+.project-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 400;
+    color: #111111;
+    margin: 0 0 4px;
+}
+
+.project-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #555555;
+    margin: 0 0 14px;
+}
+
+.store-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.store-buttons img {
+    display: block;
+    height: 36px;
+    width: auto;
+}
+
+.project-featured {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    padding-top: 12px;
+    border-top: 1px solid #ececec;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+}
+
+.featured-label {
+    color: #999999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.project-featured a {
+    color: #333333;
+    text-decoration: none;
+}
+
+.project-featured a:hover {
+    text-decoration: underline;
+}
+
+/* View all button for projects, placed under the first card */
+.project-view-all {
+    display: block;
+    margin: 16px 0;
+}
+
+.project-more[hidden] {
+    display: none;
+}
+
+.project-more {
+    margin-top: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* Phones: icon above the text */
+@media (max-width: 600px) {
+    .project-card {
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .project-icon {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+
+
+/* ========== PROJECTS: centered, screenshot on top ========== */
+.projects {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.projects .category {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.projects-intro {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.project-grid {
+    align-items: center;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+    text-align: left;
+}
+
+.project-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.project-shot {
+    width: 500px;            /* exact width */
+    max-width: 100%;         /* still shrinks on phones */
+    height: auto;
+    margin: 0 auto;
+}
+
+.zoom-pic {
+    cursor: zoom-in;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.project-link {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #333333;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.project-link:hover {
+    background: #f5f5f5;
+}
+
+.project-view-all {
+    display: block;
+    margin: 16px auto;
+}
+
+@media (max-width: 600px) {
+    .project-row {
+        flex-direction: column;
+    }
+}
+
+/* ========== PROJECT LOGO (full wordmark, not cropped) ========== */
+.project-icon {
+    width: auto;
+    height: auto;
+    max-width: 180px;        /* make this bigger or smaller */
+    flex-shrink: 0;
+    border-radius: 12px;
+    object-fit: contain;     /* shows the whole logo instead of cropping it */
+}
+
+@media (max-width: 600px) {
+    .project-icon {
+        max-width: 140px;
     }
 }
