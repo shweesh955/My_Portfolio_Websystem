@@ -602,8 +602,8 @@ img.pfp {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    width: 100%;
-    max-width: 720px;
+    width: 85%;
+    max-width: 620px;
     margin: 0 auto;
     padding: 16px;
     text-align: left;
@@ -671,5 +671,12 @@ img.pfp {
 @media (max-width: 600px) {
     .project-icon {
         max-width: 140px;
+    }
+}
+
+/* ========== GMAIL CONTACT LINK ========== */
+@media (hover: hover) and (pointer: fine) {
+    .contact-link.gmail:hover {
+        color: #d93025;
     }
 }
