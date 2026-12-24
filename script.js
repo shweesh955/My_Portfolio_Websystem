@@ -90,6 +90,140 @@ document.addEventListener("DOMContentLoaded", () => {
             openLightbox(img.src, img.alt);
         });
     });
+    
+    
+    /* ========== 5. SNOW EFFECT ========== */
+   
+
+
+(() => {
+    const canvas = document.createElement("canvas");
+    canvas.id = "snow-canvas";
+    Object.assign(canvas.style, {
+        position: "fixed",
+        top: "0",
+        left: "0",
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+        zIndex: "999"
+    });
+    document.body.appendChild(canvas);
+
+    const toggle = document.createElement("button");
+    toggle.className = "snow-toggle";
+    document.body.appendChild(toggle);
+
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+    let frameId = null;
+    let enabled = localStorage.getItem("snowEnabled") !== "false";
+
+    function makeFlake(startAnywhere) {
+        return {
+            x: Math.random() * width,
+            y: startAnywhere ? Math.random() * height : -30,
+            size: 6 + Math.random() * 7,
+            speed: 0.4 + Math.random() * 0.8,
+            drift: Math.random() * Math.PI * 2,
+            rotation: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.02,
+            opacity: 0.5 + Math.random() * 0.5
+        };
+    }
+
+    function drawSnowflake(f) {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.rotation);
+        ctx.globalAlpha = f.opacity;
+        ctx.strokeStyle = "#6f9cc7";
+        ctx.lineWidth = Math.max(1, f.size / 7);
+        ctx.lineCap = "round";
+
+        for (let i = 0; i < 6; i++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -f.size);
+            ctx.moveTo(0, -f.size * 0.5);
+            ctx.lineTo(-f.size * 0.3, -f.size * 0.75);
+            ctx.moveTo(0, -f.size * 0.5);
+            ctx.lineTo(f.size * 0.3, -f.size * 0.75);
+            ctx.stroke();
+        }
+
+        ctx.restore();
+    }
+
+    function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(80, Math.floor((width * height) / 15000));
+        flakes = Array.from({ length: count }, () => makeFlake(true));
+    }
+
+    function draw() {
+        if (!enabled) {
+            frameId = null;
+            return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (const flake of flakes) {
+            flake.y += flake.speed;
+            flake.drift += 0.02;
+            flake.x += Math.sin(flake.drift) * 0.6;
+            flake.rotation += flake.spin;
+
+            if (flake.y > height + 30) {
+                Object.assign(flake, makeFlake(false));
+            }
+
+            drawSnowflake(flake);
+        }
+
+        frameId = requestAnimationFrame(draw);
+    }
+
+    function updateButton() {
+        toggle.textContent = enabled ? "Snow: On" : "Snow: Off";
+        toggle.setAttribute("aria-pressed", String(enabled));
+    }
+
+    toggle.addEventListener("click", () => {
+        enabled = !enabled;
+        localStorage.setItem("snowEnabled", String(enabled));
+        updateButton();
+        canvas.style.display = enabled ? "block" : "none";
+
+        if (enabled) {
+            if (frameId === null) frameId = requestAnimationFrame(draw);
+        } else {
+            ctx.clearRect(0, 0, width, height);
+        }
+    });
+
+    window.addEventListener("resize", resize);
+
+    resize();
+    updateButton();
+    canvas.style.display = enabled ? "block" : "none";
+    if (enabled) draw();
+})();
+
+
+
+
+
 });
 
   
