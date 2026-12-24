@@ -221,7 +221,37 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 
+         /* ========== TEMPORARY: highlight Contact at the bottom of the page ========== */
+    const tempNavLinks = document.querySelectorAll(".nav-links a");
+    const tempContact = document.getElementById("contact");
+    let tempLockUntil = 0;
 
+    tempNavLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            tempLockUntil = Date.now() + 1200;
+
+            setTimeout(() => {
+                tempNavLinks.forEach(l => {
+                    l.classList.toggle("active", l === link);
+                });
+            }, 1200);
+        });
+    });
+
+    function tempHighlightBottom() {
+        if (Date.now() < tempLockUntil) return;
+
+        const atBottom = tempContact.getBoundingClientRect().bottom <= window.innerHeight + 5;
+
+        if (atBottom) {
+            tempNavLinks.forEach(link => {
+                link.classList.toggle("active", link.getAttribute("href") === "#contact");
+            });
+        }
+    }
+
+    window.addEventListener("scroll", tempHighlightBottom, { passive: true });
+    tempHighlightBottom();
 
 
 });

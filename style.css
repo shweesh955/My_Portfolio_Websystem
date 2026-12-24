@@ -772,41 +772,26 @@ html {
 
 /* ========== CHRISTMAS THEME ========== */
 
-/* Festive emoji on the logo and headings */
-.navbar .logo::after {
-   
-}
-
-.text-box h2::before {
-   
-}
-
-.category::after {
-  
-    color: #2e7d32;
-}
-
-/* Red and green hover colors */
-.nav-links a:hover {
+/* Nav links: red when hovered or active */
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active {
     color: #c62828;
-}
-
-.nav-links a.active {
-    color: #2e7d32;
     text-decoration-color: #c62828;
 }
 
+/* Tags */
 .tag:hover {
     background: #e8f5e9;
     border-color: #2e7d32;
 }
 
+/* View all buttons */
 .view-all:hover {
     color: #c62828;
     border-color: #c62828;
 }
 
-/* Alternating red and green card borders */
+/* Card top borders: red, with green on every second card */
 .cert-card,
 .project-card {
     border-top: 4px solid #c62828;
@@ -817,6 +802,7 @@ html {
     border-top-color: #2e7d32;
 }
 
+/* Project links */
 .project-link:hover {
     background: #e8f5e9;
     border-color: #2e7d32;
