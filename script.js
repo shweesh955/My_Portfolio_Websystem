@@ -94,8 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
     
     /* ========== 5. SNOW EFFECT ========== */
    
-
-
 (() => {
     const canvas = document.createElement("canvas");
     canvas.id = "snow-canvas";
