@@ -704,6 +704,29 @@ body {
     background-size: 20px 20px;   /* distance between dots */
 }
 
+
+
+.text-box h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+    letter-spacing: 0;
+    margin: 0 0 16px;
+}
+
+.text-box p {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: clamp(15px, 2.2vw, 17px);
+    line-height: 1.75;
+    color: #555555;
+    margin: 0;
+}
+
+.text-box p + p {
+    margin-top: 1.2em;
+}
+
+
+
 /* ========== CHRISTMAS GARLAND UNDER THE NAVBAR ========== */
 .site-header {
     position: sticky;
@@ -808,3 +831,5 @@ html {
     border-color: #2e7d32;
     color: #2e7d32;
 }
+
+
