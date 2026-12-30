@@ -252,6 +252,129 @@ document.addEventListener("DOMContentLoaded", () => {
     tempHighlightBottom();
 
 
+/*  moving background test ====== */
+
+   (() => {
+    const canvas = document.createElement("canvas");
+    canvas.id = "dot-bg";
+    Object.assign(canvas.style, {
+        position: "fixed",
+        top: "0",
+        left: "0",
+        width: "100%",
+        height: "100%",
+        zIndex: "-1",
+        pointerEvents: "none"
+    });
+    document.body.prepend(canvas);
+
+    const ctx = canvas.getContext("2d");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    const DOT_COLOR = "#9a9aa0";
+    const RADIUS = 110;
+    const PUSH = 26;
+    const EASE = 0.15;
+
+    const mouse = { x: -9999, y: -9999 };
+    let dots = [];
+    let width = 0;
+    let height = 0;
+
+    function field(x, y) {
+        const a = Math.sin(x * 0.012 + 1.3);
+        const b = Math.cos(y * 0.01 + 0.4);
+        const c = Math.sin((x * 0.6 + y * 0.8) * 0.02 + 2.1);
+        return (a * b + c + 2) / 4;
+    }
+
+    function build() {
+        const dpr = window.devicePixelRatio || 1;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const spacing = width < 600 ? 22 : 28;
+        const cols = Math.ceil(width / spacing) + 1;
+        const rows = Math.ceil(height / spacing) + 1;
+        dots = [];
+
+        for (let j = 0; j < rows; j++) {
+            for (let i = 0; i < cols; i++) {
+                const hx = i * spacing + spacing / 2;
+                const hy = j * spacing + spacing / 2;
+                const v = field(hx, hy);
+                const r = (0.6 + Math.pow(v, 2.5) * 2.4) * (0.85 + Math.random() * 0.3);
+                dots.push({ hx, hy, x: hx, y: hy, r });
+            }
+        }
+    }
+
+    function step() {
+        for (const d of dots) {
+            const dx = d.hx - mouse.x;
+            const dy = d.hy - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            let tx = d.hx;
+            let ty = d.hy;
+
+            if (dist < RADIUS && dist > 0.01) {
+                const push = (1 - dist / RADIUS) ** 2 * PUSH;
+                tx += (dx / dist) * push;
+                ty += (dy / dist) * push;
+            }
+
+            d.x += (tx - d.x) * EASE;
+            d.y += (ty - d.y) * EASE;
+        }
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = DOT_COLOR;
+        ctx.beginPath();
+        for (const d of dots) {
+            ctx.moveTo(d.x + d.r, d.y);
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        }
+        ctx.fill();
+    }
+
+    function loop() {
+        step();
+        draw();
+        requestAnimationFrame(loop);
+    }
+
+    window.addEventListener("resize", () => {
+        build();
+        if (reduceMotion) draw();
+    });
+
+    if (finePointer && !reduceMotion) {
+        window.addEventListener("pointermove", event => {
+            mouse.x = event.clientX;
+            mouse.y = event.clientY;
+        }, { passive: true });
+
+        window.addEventListener("mouseout", event => {
+            if (!event.relatedTarget) {
+                mouse.x = -9999;
+                mouse.y = -9999;
+            }
+        });
+    }
+
+    build();
+    if (reduceMotion) {
+        draw();
+    } else {
+        loop();
+    }
+})();
 });
 
   
