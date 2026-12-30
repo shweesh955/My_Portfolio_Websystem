@@ -842,18 +842,17 @@ img.pfp {
 body {
     margin: 0;
     background-color: #f6f6f6;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-image: url("img/trees-visible.png");
     background-size: auto 100%;
     background-position: left bottom;
     background-repeat: repeat-x;
-    background-attachment: fixed;
+    transform: translateZ(0);
 }
-
-.wrapper,
-.certs,
-.projects,
-.stack,
-.contact {
-    background: transparent;
-}
-
