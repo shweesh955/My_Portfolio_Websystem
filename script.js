@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.translate(f.x, f.y);
         ctx.rotate(f.rotation);
         ctx.globalAlpha = f.opacity;
-        ctx.strokeStyle = "#6f9cc7";
+        ctx.strokeStyle = "#8ebbe4";
         ctx.lineWidth = Math.max(1, f.size / 7);
         ctx.lineCap = "round";
 
